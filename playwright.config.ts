@@ -36,17 +36,32 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+         httpCredentials: {
+        username: 'guest',
+        password: 'welcome2qauto',
+      },
+       },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+      use: { ...devices['Desktop Firefox'],
+         httpCredentials: {
+        username: 'guest',
+        password: 'welcome2qauto',
+      },
+       },
+           },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      use: { ...devices['Desktop Safari'],
+         httpCredentials: {
+        username: 'guest',
+        password: 'welcome2qauto',
+      },
+       },
     },
 
     /* Test against mobile viewports. */
@@ -77,3 +92,4 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
+
