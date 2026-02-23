@@ -40,18 +40,44 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+
+    {
+    name: 'auth',
+    dependencies: ['setup'],
+    testMatch: /.*garage.*\.spec\.ts/,
+    use: {
+      storageState: 'playwright/.auth/user.json',
+    },
+  },
+
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      //dependencies: ['setup'],/
+      use: { 
+        ...devices['Desktop Chrome'],
+      //  storageState: 'playwright/.auth/user.json',/
+       },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      //dependencies: ['setup'],/
+      use: { 
+        ...devices['Desktop Firefox'],
+      //storageState: 'playwright/.auth/user.json',
+      },
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      //dependencies: ['setup'],/
+      use: { 
+        ...devices['Desktop Safari'],
+      //storageState: 'playwright/.auth/user.json',
+      },
     },
     
     /* Test against mobile viewports. */
@@ -82,4 +108,6 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
+
+
 
