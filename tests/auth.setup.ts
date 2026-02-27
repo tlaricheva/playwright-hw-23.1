@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import path from 'path';
 import { HomePage } from '../pages/HomePage';
 import { RegistrationModal } from '../pages/RegistrationModal';
@@ -20,12 +20,13 @@ const user = {
   await registrationModal.fill(user);
   await registrationModal.submit();
 
-  await page.waitForURL('**/garage');
+  await expect(page).toHaveURL(/garage/);
 
   await page.context().storageState({ 
     path: path.resolve('playwright/.auth/user.json') });
  });
  
+
 
 
 
