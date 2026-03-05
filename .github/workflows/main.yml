@@ -1,0 +1,27 @@
+name: Playwright in Docker
+
+on:
+  push:
+    branches: [ "hw-23.1-playwright-init" ]
+  pull_request:
+    branches: [ "hw-23.1-playwright-init" ]
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+
+    container:
+      image: mcr.microsoft.com/playwright:v1.39.0-jammy
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install
+
+      - name: Run Playwright tests
+        run: npx playwright test
